@@ -22,6 +22,14 @@ entities:
   - FINTECH
   tier: 1
   status: ACTIVE
+- id: ECOSYSTEM.CLINICS
+  semantic_doc: _docs/reference/CLINICS_SEMANTIC.md
+  agentic_doc: ../docs/reference/CLINICS.md
+  domains:
+  - SAAS
+  - FINTECH
+  tier: 2
+  status: ACTIVE
 - id: SAAS.REGISTRIES
   semantic_doc: _docs/reference/REGISTRIES_SEMANTIC.md
   agentic_doc: ../docs/reference/REGISTRIES.md
