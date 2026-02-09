@@ -99,14 +99,6 @@ entities:
   - SAAS
   tier: 1
   status: ACTIVE
-- id: ECOSYSTEM.PATIENTS
-  semantic_doc: _docs/reference/PATIENTS_SEMANTIC.md
-  agentic_doc: ../docs/reference/PATIENTS.md
-  domains:
-  - SAAS
-  - FINTECH
-  tier: 1
-  status: ACTIVE
 - id: ECOSYSTEM.CLINIC_DIM_V1
   semantic_doc: _docs/reference/CLINIC_DIM_V1_SEMANTIC.md
   agentic_doc: ../docs/reference/CLINIC_DIM_V1.md
@@ -256,7 +248,7 @@ entities:
   tier: 1
   status: ACTIVE
 - id: CLIENT_VOICE.ZENDESK_TICKETS_ENHANCED_V1
-  semantic_doc: "c:/Users/pedro.possani_capim/capim-meta-ontology/_domain/_docs/ECOSYSTEM/ZENDESK_TICKETS.md"
+  semantic_doc: "c:/Users/pedro.possani_capim/client-voice-data/_domain/_docs/reference/ZENDESK_TICKETS_ENHANCED_SEMANTIC.md"
   agentic_doc: "c:/Users/pedro.possani_capim/capim-meta-ontology/queries/views/create_view_zendesk_tickets_enhanced_v1.sql"
   domains:
   - CLIENT_VOICE
