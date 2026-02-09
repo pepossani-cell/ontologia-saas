@@ -1,0 +1,13 @@
+select
+    ID,
+    AMOUNT,
+    KIND,
+    CLINIC_ID,
+    TRANSACTION_ID,
+    CREATED_AT,
+    UPDATED_AT,
+    __HEVO__DATABASE_NAME,
+    __HEVO__SCHEMA_NAME,
+    __HEVO__INGESTED_AT,
+    __HEVO__LOADED_AT
+from capim_data.DASH_PRODUCTION.fees

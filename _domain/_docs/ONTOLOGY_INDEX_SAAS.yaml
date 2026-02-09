@@ -1,0 +1,264 @@
+# ⚠️ PARTIAL INDEX: SAAS CORE DOMAIN ONLY. Connected via Federation.
+entities:
+- id: SAAS.BUDGETS
+  semantic_doc: _docs/reference/BUDGETS_SEMANTIC.md
+  agentic_doc: ../docs/reference/BUDGETS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.PROCEDURES
+  semantic_doc: _docs/reference/PROCEDURES_SEMANTIC.md
+  agentic_doc: ../docs/reference/PROCEDURES.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: ECOSYSTEM.PATIENTS
+  semantic_doc: _docs/reference/PATIENTS_SEMANTIC.md
+  agentic_doc: ../docs/reference/PATIENTS.md
+  domains:
+  - SAAS
+  - FINTECH
+  tier: 1
+  status: ACTIVE
+- id: SAAS.REGISTRIES
+  semantic_doc: _docs/reference/REGISTRIES_SEMANTIC.md
+  agentic_doc: ../docs/reference/REGISTRIES.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.TIME_SLOTS
+  semantic_doc: _docs/reference/TIME_SLOTS_SEMANTIC.md
+  agentic_doc: ../docs/reference/TIME_SLOTS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.PROCEDURE_TYPES
+  semantic_doc: _docs/reference/PROCEDURE_TYPES_SEMANTIC.md
+  agentic_doc: ../docs/reference/PROCEDURE_TYPES.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.EVOLUTIONS
+  semantic_doc: _docs/reference/EVOLUTIONS_SEMANTIC.md
+  agentic_doc: ../docs/reference/EVOLUTIONS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.ANNOTATIONS
+  semantic_doc: _docs/reference/ANNOTATIONS_SEMANTIC.md
+  agentic_doc: ../docs/reference/ANNOTATIONS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.FINANCIAL_REGISTRIES
+  semantic_doc: _docs/reference/FINANCIAL_REGISTRIES_SEMANTIC.md
+  agentic_doc: ../docs/reference/FINANCIAL_REGISTRIES.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.FINANCIAL_OPERATIONS
+  semantic_doc: _docs/reference/FINANCIAL_OPERATIONS_SEMANTIC.md
+  agentic_doc: ../docs/reference/FINANCIAL_OPERATIONS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.TRANSACTIONS
+  semantic_doc: _docs/reference/TRANSACTIONS_SEMANTIC.md
+  agentic_doc: ../docs/reference/TRANSACTIONS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.RECEIPTS
+  semantic_doc: _docs/reference/RECEIPTS_SEMANTIC.md
+  agentic_doc: ../docs/reference/RECEIPTS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.PAYMENT_STATEMENTS
+  semantic_doc: _docs/reference/PAYMENT_STATEMENTS_SEMANTIC.md
+  agentic_doc: ../docs/reference/PAYMENT_STATEMENTS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.USERS
+  semantic_doc: _docs/reference/USERS_SEMANTIC.md
+  agentic_doc: ../docs/reference/USERS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: ECOSYSTEM.PATIENTS
+  semantic_doc: _docs/reference/PATIENTS_SEMANTIC.md
+  agentic_doc: ../docs/reference/PATIENTS.md
+  domains:
+  - SAAS
+  - FINTECH
+  tier: 1
+  status: ACTIVE
+- id: ECOSYSTEM.CLINIC_DIM_V1
+  semantic_doc: _docs/reference/CLINIC_DIM_V1_SEMANTIC.md
+  agentic_doc: ../docs/reference/CLINIC_DIM_V1.md
+  domains:
+  - SAAS
+  - FINTECH
+  tier: 1
+  status: ACTIVE
+- id: SAAS.BUDGETED_PROCEDURES
+  semantic_doc: _docs/reference/BUDGETED_PROCEDURES_SEMANTIC.md
+  agentic_doc: ../docs/reference/BUDGETED_PROCEDURES.md
+  domains:
+  - SAAS
+  tier: 2
+  status: ACTIVE
+- id: SAAS.BUDGET_CHECKOUTS
+  semantic_doc: _docs/reference/BUDGET_CHECKOUTS_SEMANTIC.md
+  agentic_doc: ../docs/reference/BUDGET_CHECKOUTS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.PROCEDURE_CHECKOUTS
+  semantic_doc: _docs/reference/PROCEDURE_CHECKOUTS_SEMANTIC.md
+  agentic_doc: ../docs/reference/PROCEDURE_CHECKOUTS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.COMMISSIONS
+  semantic_doc: _docs/reference/COMMISSIONS_SEMANTIC.md
+  agentic_doc: ../docs/reference/COMMISSIONS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.PROCEDURE_COMMISSIONS
+  semantic_doc: _docs/reference/PROCEDURE_COMMISSIONS_SEMANTIC.md
+  agentic_doc: ../docs/reference/PROCEDURE_COMMISSIONS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.CARD_BRAND_FEES
+  semantic_doc: _docs/reference/CARD_BRAND_FEES_SEMANTIC.md
+  agentic_doc: ../docs/reference/CARD_BRAND_FEES.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.POINTS_OF_SALE
+  semantic_doc: _docs/reference/POINTS_OF_SALE_SEMANTIC.md
+  agentic_doc: ../docs/reference/POINTS_OF_SALE.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.TAG_RECEIVABLES_AGENDAS
+  semantic_doc: _docs/reference/TAG_RECEIVABLES_AGENDAS_SEMANTIC.md
+  agentic_doc: ../docs/reference/TAG_RECEIVABLES_AGENDAS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.DOCUMENTS
+  semantic_doc: _docs/reference/DOCUMENTS_SEMANTIC.md
+  agentic_doc: ../docs/reference/DOCUMENTS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.DOCUMENT_TEMPLATES
+  semantic_doc: _docs/reference/DOCUMENT_TEMPLATES_SEMANTIC.md
+  agentic_doc: ../docs/reference/DOCUMENT_TEMPLATES.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.SIGNED_DOCUMENTS
+  semantic_doc: _docs/reference/SIGNED_DOCUMENTS_SEMANTIC.md
+  agentic_doc: ../docs/reference/SIGNED_DOCUMENTS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.DOCUMENT_SIGNERS
+  semantic_doc: _docs/reference/DOCUMENT_SIGNERS_SEMANTIC.md
+  agentic_doc: ../docs/reference/DOCUMENT_SIGNERS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.MIGRATION_SOLICITATIONS
+  semantic_doc: _docs/reference/MIGRATION_SOLICITATIONS_SEMANTIC.md
+  agentic_doc: ../docs/reference/MIGRATION_SOLICITATIONS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.MIGRATION_SOLICITATION_FILES
+  semantic_doc: _docs/reference/MIGRATION_SOLICITATION_FILES_SEMANTIC.md
+  agentic_doc: ../docs/reference/MIGRATION_SOLICITATION_FILES.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.CLINIC_ACCREDITATIONS
+  semantic_doc: _docs/reference/CLINIC_ACCREDITATIONS_SEMANTIC.md
+  agentic_doc: ../docs/reference/CLINIC_ACCREDITATIONS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.SOURCE_FINANCE_ACCREDITATIONS
+  semantic_doc: _docs/reference/SOURCE_FINANCE_ACCREDITATIONS_SEMANTIC.md
+  agentic_doc: ../docs/reference/SOURCE_FINANCE_ACCREDITATIONS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.AVAILABILITIES
+  semantic_doc: _docs/reference/AVAILABILITIES_SEMANTIC.md
+  agentic_doc: ../docs/reference/AVAILABILITIES.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.WORKING_INTERVALS
+  semantic_doc: _docs/reference/WORKING_INTERVALS_SEMANTIC.md
+  agentic_doc: ../docs/reference/WORKING_INTERVALS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.MARKERS
+  semantic_doc: _docs/reference/MARKERS_SEMANTIC.md
+  agentic_doc: ../docs/reference/MARKERS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: SAAS.TIME_SLOT_MARKERS
+  semantic_doc: _docs/reference/TIME_SLOT_MARKERS_SEMANTIC.md
+  agentic_doc: ../docs/reference/TIME_SLOT_MARKERS.md
+  domains:
+  - SAAS
+  tier: 1
+  status: ACTIVE
+- id: CLIENT_VOICE.ZENDESK_TICKETS_ENHANCED_V1
+  semantic_doc: "c:/Users/pedro.possani_capim/capim-meta-ontology/_domain/_docs/ECOSYSTEM/ZENDESK_TICKETS.md"
+  agentic_doc: "c:/Users/pedro.possani_capim/capim-meta-ontology/queries/views/create_view_zendesk_tickets_enhanced_v1.sql"
+  domains:
+  - CLIENT_VOICE
+  tier: 3
+  status: ACTIVE

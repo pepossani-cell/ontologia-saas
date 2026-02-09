@@ -1,0 +1,47 @@
+-- 04) Nulos em colunas-chave
+SELECT COUNT(*) AS row_count,
+       SUM(CASE WHEN FINANCIAL_REGISTRY_ID IS NULL THEN 1 ELSE 0 END) AS null_financial_registry_id,
+       SUM(CASE WHEN PATIENT_ID IS NULL THEN 1 ELSE 0 END) AS null_patient_id,
+       SUM(CASE WHEN CLINIC_ID IS NULL THEN 1 ELSE 0 END) AS null_clinic_id,
+       SUM(CASE WHEN DUE_DATE IS NULL THEN 1 ELSE 0 END) AS null_due_date,
+       SUM(CASE WHEN STATUS IS NULL THEN 1 ELSE 0 END) AS null_status,
+       SUM(CASE WHEN PAY_MEAN IS NULL THEN 1 ELSE 0 END) AS null_pay_mean,
+       SUM(CASE WHEN PAYMENT_METHOD IS NULL THEN 1 ELSE 0 END) AS null_payment_method,
+       SUM(CASE WHEN AMOUNT IS NULL THEN 1 ELSE 0 END) AS null_amount,
+       SUM(CASE WHEN INTEGER_AMOUNT IS NULL THEN 1 ELSE 0 END) AS null_integer_amount,
+       SUM(CASE WHEN FEE IS NULL THEN 1 ELSE 0 END) AS null_fee,
+       SUM(CASE WHEN PAYMENT_STATEMENT_ID IS NULL THEN 1 ELSE 0 END) AS null_payment_statement_id
+FROM capim_data.DASH_PRODUCTION.financial_operations;
+
+SELECT COUNT(*) AS row_count,
+       SUM(CASE WHEN DENTIST_ID IS NULL THEN 1 ELSE 0 END) AS null_dentist_id,
+       SUM(CASE WHEN BUDGET_ID IS NULL THEN 1 ELSE 0 END) AS null_budget_id,
+       SUM(CASE WHEN CLINIC_ID IS NULL THEN 1 ELSE 0 END) AS null_clinic_id,
+       SUM(CASE WHEN COMPETENCY_DATE IS NULL THEN 1 ELSE 0 END) AS null_competency_date,
+       SUM(CASE WHEN STATUS IS NULL THEN 1 ELSE 0 END) AS null_status,
+       SUM(CASE WHEN CATEGORY IS NULL THEN 1 ELSE 0 END) AS null_category,
+       SUM(CASE WHEN KIND IS NULL THEN 1 ELSE 0 END) AS null_kind,
+       SUM(CASE WHEN SOURCE IS NULL THEN 1 ELSE 0 END) AS null_source,
+       SUM(CASE WHEN PAYMENT_MEAN_ID IS NULL THEN 1 ELSE 0 END) AS null_payment_mean_id,
+       SUM(CASE WHEN AMOUNT IS NULL THEN 1 ELSE 0 END) AS null_amount,
+       SUM(CASE WHEN FEE IS NULL THEN 1 ELSE 0 END) AS null_fee,
+       SUM(CASE WHEN REGISTRY_TYPE IS NULL THEN 1 ELSE 0 END) AS null_registry_type,
+       SUM(CASE WHEN INSTALLMENTS_NUMBER IS NULL THEN 1 ELSE 0 END) AS null_installments_number,
+       SUM(CASE WHEN OUTSTANDING_BALANCE IS NULL THEN 1 ELSE 0 END) AS null_outstanding_balance
+FROM capim_data.DASH_PRODUCTION.financial_registries;
+
+SELECT COUNT(*) AS row_count,
+       SUM(CASE WHEN CLINIC_ID IS NULL THEN 1 ELSE 0 END) AS null_clinic_id,
+       SUM(CASE WHEN PATIENT_ID IS NULL THEN 1 ELSE 0 END) AS null_patient_id,
+       SUM(CASE WHEN STATUS IS NULL THEN 1 ELSE 0 END) AS null_status,
+       SUM(CASE WHEN TOTAL_AMOUNT IS NULL THEN 1 ELSE 0 END) AS null_total_amount,
+       SUM(CASE WHEN DISCOUNT_AMOUNT IS NULL THEN 1 ELSE 0 END) AS null_discount_amount,
+       SUM(CASE WHEN DISPLAY_TOTAL_AMOUNT IS NULL THEN 1 ELSE 0 END) AS null_display_total_amount,
+       SUM(CASE WHEN INSTALLMENTABLE_TYPE IS NULL THEN 1 ELSE 0 END) AS null_installmentable_type,
+       SUM(CASE WHEN COMMISSION_FORMAT IS NULL THEN 1 ELSE 0 END) AS null_commission_format,
+       SUM(CASE WHEN DISCOUNT_TYPE IS NULL THEN 1 ELSE 0 END) AS null_discount_type,
+       SUM(CASE WHEN CREATION_SOURCE IS NULL THEN 1 ELSE 0 END) AS null_creation_source,
+       SUM(CASE WHEN VALID_UNTIL IS NULL THEN 1 ELSE 0 END) AS null_valid_until,
+       SUM(CASE WHEN OUTSTANDING_BALANCE IS NULL THEN 1 ELSE 0 END) AS null_outstanding_balance,
+       SUM(CASE WHEN FINANCIAL_REGISTRY_ID IS NULL THEN 1 ELSE 0 END) AS null_financial_registry_id
+FROM capim_data.DASH_PRODUCTION.budgets;

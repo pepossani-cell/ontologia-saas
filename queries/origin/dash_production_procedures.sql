@@ -1,0 +1,23 @@
+select
+    ID,
+    TOOTH,
+    TOOTH_SURFACES,
+    OBSERVATIONS,
+    AMOUNT,
+    STATUS,
+    CREATED_AT,
+    UPDATED_AT,
+    CLINIC_ID,
+    PATIENT_ID,
+    PROCEDURE_TYPE_ID,
+    USER_ID,
+    DISCARDED_AT,
+    __HEVO__DATABASE_NAME,
+    __HEVO__SCHEMA_NAME,
+    __HEVO__INGESTED_AT,
+    __HEVO__LOADED_AT,
+    DONE_AT,
+    METADATA,
+    TIME_SLOT_ID,
+    OUTSTANDING_BALANCE
+from capim_data.DASH_PRODUCTION.procedures

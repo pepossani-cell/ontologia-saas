@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment / secrets
+.env
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary workspace
+_scratch/
+
+# Generated outputs (transitório)
+outputs/
+eda/**/outputs/temp_*
+eda/**/*_temp.csv
+eda/**/*_debug.png
+
+# Query results (transitório)
+queries/**/_results.csv
+
+# Generated docs figures (keep repo clean)
+docs/studies/**/figures/
+
+# Local execution outputs (keep repo clean)
+outputs/audit_results/
+
+# Generic local outputs (keep repo clean)
+outputs/*.csv
+outputs/*.md
+outputs/plots/
+outputs/**/*.png
+
+# BUT: Allow intentionally published plots
+!eda/**/plots/*.png
+!docs/**/*.png
+
+# IDE
+.vscode/
+.idea/

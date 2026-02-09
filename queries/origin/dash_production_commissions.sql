@@ -1,0 +1,16 @@
+select
+    ID,
+    BUDGET_ID,
+    USER_ID,
+    CLINIC_ID,
+    AMOUNT,
+    METADATA,
+    CREATED_AT,
+    UPDATED_AT,
+    __HEVO__DATABASE_NAME,
+    __HEVO__SCHEMA_NAME,
+    __HEVO__INGESTED_AT,
+    __HEVO__LOADED_AT,
+    PROCEDURE_ID,
+    DISCARDED_AT
+from capim_data.DASH_PRODUCTION.commissions

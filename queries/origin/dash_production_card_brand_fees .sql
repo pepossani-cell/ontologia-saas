@@ -1,0 +1,15 @@
+select
+    ID,
+    POINT_OF_SALE_ID,
+    BRAND,
+    PER_INSTALLMENT,
+    CREATED_AT,
+    UPDATED_AT,
+    CLINIC_ID,
+    __HEVO__DATABASE_NAME,
+    __HEVO__SCHEMA_NAME,
+    __HEVO__INGESTED_AT,
+    __HEVO__LOADED_AT,
+    DEBIT,
+    DISCARDED_AT
+from capim_data.DASH_PRODUCTION.card_brand_fees

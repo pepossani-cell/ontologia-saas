@@ -1,0 +1,13 @@
+select
+    ID,
+    SOURCE,
+    EXTERNAL_ID,
+    CLINIC_ID,
+    CREATED_AT,
+    UPDATED_AT,
+    __HEVO__DATABASE_NAME,
+    __HEVO__SCHEMA_NAME,
+    __HEVO__INGESTED_AT,
+    __HEVO__LOADED_AT,
+    TRANSACTION_ID
+from capim_data.DASH_PRODUCTION.registries

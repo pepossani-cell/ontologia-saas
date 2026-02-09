@@ -1,0 +1,19 @@
+select
+    ID,
+    STATUS,
+    PRE_ANALYSIS_ID,
+    CONTRACT_SIGNED_AT,
+    DESCRIPTION,
+    CLINIC_ID,
+    EXPIRED_AT,
+    REJECTED_AT,
+    APPROVED_AT,
+    PAID_AT,
+    CREATED_AT,
+    UPDATED_AT,
+    PAYMENT_MEAN_ID,
+    __HEVO__DATABASE_NAME,
+    __HEVO__SCHEMA_NAME,
+    __HEVO__INGESTED_AT,
+    __HEVO__LOADED_AT
+from capim_data.DASH_PRODUCTION.new_credits

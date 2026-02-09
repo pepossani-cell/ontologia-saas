@@ -1,0 +1,30 @@
+--Esta tabela do Backend registra transações realizadas com POS (Maquininhas) conectadas com o nosso backend, sejam elas de parceiros (SaudeService e Barte) ou a Mauqininha da Capim.
+
+select
+    ID,
+    BUDGET_ID,
+    CLINIC_ID,
+    PATIENT_ID,
+    POINT_OF_SALE_ID,
+    EXTERNAL_ID,
+    CARD_BRAND,
+    PAYMENT_METHOD,
+    SOURCE,
+    STATUS,
+    AMOUNT,
+    FINANCIAL_OPERATIONS_QUANTITY,
+    CREATED_AT,
+    UPDATED_AT,
+    __HEVO__DATABASE_NAME,
+    __HEVO__SCHEMA_NAME,
+    __HEVO__INGESTED_AT,
+    __HEVO__LOADED_AT,
+    EXTERNAL_STATUS,
+    PROCEDURE_ID,
+    ORIGIN,
+    PAYFAC_FEE,
+    RECONCILIATION_STATUS,
+    PAYMENT_DATE,
+    METADATA,
+    CLINIC_AMOUNT
+from capim_data.DASH_PRODUCTION.remote_transactions

@@ -1,0 +1,205 @@
+# SAAS Drift Thresholds
+# Purpose: Configurable thresholds for intra-domain drift detection
+# Domain: SAAS (ontologia-saas)
+# Last Updated: 2026-02-04
+
+---
+
+# Activity Drift Thresholds
+# Detects changes in clinic activity patterns
+
+activity:
+  z_score_threshold: 2.0  # Standard deviations from mean
+  min_historical_months: 3  # Minimum history for comparison
+  min_data_points: 10  # Minimum clinics for statistical validity
+  
+  metrics:
+    budget_count:
+      description: "Number of budgets per clinic per month"
+      threshold_type: z_score
+      threshold: 2.0
+      
+    budget_value:
+      description: "Total budget value per clinic per month"
+      threshold_type: z_score
+      threshold: 2.0
+      
+    procedure_count:
+      description: "Number of procedures per clinic per month"
+      threshold_type: z_score
+      threshold: 2.0
+
+---
+
+# Value Distribution Thresholds
+# Detects changes in budget/procedure value distributions
+
+value_distribution:
+  pct_change_threshold: 20%  # Maximum acceptable change
+  percentiles: [50, 90, 99]  # Percentiles to monitor
+  
+  budgets:
+    p50_threshold: 20%  # Median can drift up to 20%
+    p90_threshold: 25%  # 90th percentile more variable
+    p99_threshold: 30%  # 99th percentile most variable
+    
+  procedures:
+    p50_threshold: 15%
+    p90_threshold: 20%
+    p99_threshold: 25%
+
+---
+
+# Status Consistency Thresholds
+# Detects inconsistent states in subscriptions/entities
+
+status_consistency:
+  tolerance: 0  # Zero tolerance for inconsistent states
+  
+  subscription_rules:
+    - name: "Cancelled must have cancelled_at"
+      condition: "status = 'cancelled' AND cancelled_at IS NULL"
+      severity: HIGH
+      
+    - name: "Active cannot have cancelled_at"
+      condition: "status = 'active' AND cancelled_at IS NOT NULL"
+      severity: HIGH
+      
+    - name: "Past due must be overdue"
+      condition: "status = 'past_due' AND days_overdue <= 0"
+      severity: MEDIUM
+      
+  budget_rules:
+    - name: "Approved must have approved_at"
+      condition: "status = 'approved' AND approved_at IS NULL"
+      severity: MEDIUM
+      
+    - name: "Total value must be positive"
+      condition: "total_value <= 0"
+      severity: HIGH
+
+---
+
+# Temporal Pattern Thresholds
+# Detects changes in time-based patterns
+
+temporal:
+  dow_diff_threshold: 5%  # Day of week distribution
+  hour_diff_threshold: 10%  # Hour of day distribution
+  
+  expected_dow_distribution:
+    # Typical distribution for SAAS (weekdays heavy)
+    monday: [0.15, 0.25]
+    tuesday: [0.15, 0.25]
+    wednesday: [0.15, 0.25]
+    thursday: [0.15, 0.25]
+    friday: [0.10, 0.20]
+    saturday: [0.02, 0.08]
+    sunday: [0.01, 0.05]
+    
+  expected_hour_distribution:
+    # Business hours heavy
+    peak_hours: [8, 18]  # 8am-6pm
+    peak_pct_min: 0.7  # At least 70% during business hours
+
+---
+
+# Volume Thresholds
+# Detects sudden changes in overall volume
+
+volume:
+  daily_change_threshold: 30%  # Max day-over-day change
+  weekly_change_threshold: 15%  # Max week-over-week change
+  monthly_change_threshold: 10%  # Max month-over-month change
+  
+  min_daily_volume: 100  # Minimum for reliable comparison
+  
+  anomaly_detection:
+    method: rolling_zscore
+    window_days: 14
+    threshold: 2.5
+
+---
+
+# Clinic-Level Thresholds
+# Detects drift at individual clinic level
+
+clinic_level:
+  inactivity_threshold_days: 30  # Days without activity = inactive
+  reactivation_threshold_days: 90  # Days inactive before reactivation is notable
+  
+  churn_signals:
+    - name: "Volume drop"
+      condition: "current_month_volume < 0.5 * avg_3_month_volume"
+      severity: MEDIUM
+      
+    - name: "No activity"
+      condition: "days_since_last_activity > 14"
+      severity: LOW
+      
+    - name: "Cancellation request"
+      condition: "has_cancellation_request = true"
+      severity: HIGH
+
+---
+
+# Alerting Configuration
+
+alerting:
+  channels:
+    high: "#saas-data-quality-critical"
+    medium: "#saas-data-quality"
+    low: null  # Log only
+    
+  response_time:
+    high: immediate
+    medium: same_day
+    low: weekly_review
+    
+  escalation:
+    status_consistency_violation: high
+    activity_zscore_above_3: medium
+    value_drift_above_30pct: medium
+    temporal_drift_above_10pct: low
+    volume_anomaly: medium
+
+---
+
+# Audit Query Templates
+
+templates:
+  
+  activity_drift: |
+    -- Audit: Activity Drift
+    WITH current_activity AS (
+      SELECT clinic_id, COUNT(*) as budget_count
+      FROM BUDGETS
+      WHERE created_at >= DATE_TRUNC('month', CURRENT_DATE)
+      GROUP BY 1
+    ),
+    historical AS (
+      SELECT clinic_id, AVG(cnt) as avg_cnt, STDDEV(cnt) as std_cnt
+      FROM (
+        SELECT clinic_id, DATE_TRUNC('month', created_at) as month, COUNT(*) as cnt
+        FROM BUDGETS
+        WHERE created_at >= DATEADD(month, -{min_historical_months}, CURRENT_DATE)
+          AND created_at < DATE_TRUNC('month', CURRENT_DATE)
+        GROUP BY 1, 2
+      ) GROUP BY 1
+    )
+    SELECT c.clinic_id, c.budget_count, h.avg_cnt, h.std_cnt,
+           (c.budget_count - h.avg_cnt) / NULLIF(h.std_cnt, 0) as z_score
+    FROM current_activity c
+    JOIN historical h ON c.clinic_id = h.clinic_id
+    WHERE ABS((c.budget_count - h.avg_cnt) / NULLIF(h.std_cnt, 0)) > {z_score_threshold};
+
+  status_consistency: |
+    -- Audit: Status Consistency
+    SELECT id, status, cancelled_at,
+      CASE 
+        WHEN status = 'cancelled' AND cancelled_at IS NULL THEN 'MISSING_CANCELLED_AT'
+        WHEN status = 'active' AND cancelled_at IS NOT NULL THEN 'ACTIVE_WITH_CANCELLED_AT'
+        ELSE 'OK'
+      END as issue
+    FROM SUBSCRIPTIONS
+    WHERE issue != 'OK';

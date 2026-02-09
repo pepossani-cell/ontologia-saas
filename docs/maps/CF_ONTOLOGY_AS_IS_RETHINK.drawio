@@ -1,0 +1,202 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36" version="29.3.2">
+  <diagram id="relationships-map" name="RELATIONSHIPS_MAP">
+    <mxGraphModel dx="4477" dy="4423" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="budgets" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6AA84F;strokeColor=#2F5597;fontColor=#FFFFFF;" value="budgets&lt;br&gt;rows: 451,963&lt;br&gt;nn%: revenue_id 0.04%&lt;br&gt;2022-08-05 to 2026-01-15" vertex="1">
+          <mxGeometry height="90" width="272" x="723" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="financial_registries" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4F81BD;strokeColor=#2F5597;fontColor=#FFFFFF;" value="financial_registries&lt;br&gt;rows: 5,945,858&lt;br&gt;nn%: budget_id 4.98%, remote_tx_id 1.25%, procedure_id 4.41%&lt;br&gt;2022-11-11 to 2026-01-15" vertex="1">
+          <mxGeometry height="125" width="317" x="1133" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="financial_operations" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4F81BD;strokeColor=#2F5597;fontColor=#FFFFFF;" value="financial_operations&lt;br&gt;rows: 6,398,153&lt;br&gt;nn%: financial_registry_id 100%&lt;br&gt;2022-09-14 to 2026-01-15" vertex="1">
+          <mxGeometry height="140" width="396" x="1090" y="549" as="geometry" />
+        </mxCell>
+        <mxCell id="budgeted_procedures" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6AA84F;strokeColor=#38761D;fontColor=#FFFFFF;" value="budgeted_procedures&lt;br&gt;rows: 1,158,311&lt;br&gt;nn%: budget_id 100%, procedure_id 100%&lt;br&gt;2022-09-16 to 2026-01-15" vertex="1">
+          <mxGeometry height="127" width="332" x="311" y="287" as="geometry" />
+        </mxCell>
+        <mxCell id="procedures" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6AA84F;strokeColor=#38761D;fontColor=#FFFFFF;" value="procedures&lt;br&gt;rows: 7,510,487&lt;br&gt;nn%: procedure_type_id 100%, amount 99.86%, ob 8.71%&lt;br&gt;2022-08-05 to 2026-01-15" vertex="1">
+          <mxGeometry height="140" width="370" x="183" y="526" as="geometry" />
+        </mxCell>
+        <mxCell id="commissions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4F81BD;strokeColor=#2F5597;fontColor=#FFFFFF;" value="commissions&lt;br&gt;rows: 45,162&lt;br&gt;nn%: budget_id 56.65%&lt;br&gt;2023-11-10 to 2026-01-14" vertex="1">
+          <mxGeometry height="70" width="210" x="754" y="-272" as="geometry" />
+        </mxCell>
+        <mxCell id="revenues" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="&lt;b&gt;revenues&lt;/b&gt;&lt;br&gt;rows: 310,525&lt;br&gt;nn%: id 100%&lt;br&gt;2022-11-22 to 2024-03-26" vertex="1">
+          <mxGeometry height="70" width="180" x="1059" y="-272" as="geometry" />
+        </mxCell>
+        <mxCell id="budget_checkouts" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F6B26B;strokeColor=#E69138;fontColor=#000000;" value="budget_checkouts&lt;br&gt;rows: 151,056&lt;br&gt;nn%: budget_id 100%, registry_id 52.79%, pos_id 13.62%&lt;br&gt;2024-02-22 to 2026-01-15" vertex="1">
+          <mxGeometry height="90" width="310" x="1794" y="133" as="geometry" />
+        </mxCell>
+        <mxCell id="remote_transactions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F6B26B;strokeColor=#E69138;fontColor=#000000;" value="remote_transactions&lt;br&gt;rows: 97,511&lt;br&gt;nn%: budget_id 0.83%, pos_id 100%, procedure_id 1.18%&lt;br&gt;2024-03-20 to 2026-01-15" vertex="1">
+          <mxGeometry height="80" width="300" x="1804" y="281" as="geometry" />
+        </mxCell>
+        <mxCell id="points_of_sale" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F6B26B;strokeColor=#E69138;fontColor=#000000;" value="points_of_sale&lt;br&gt;rows: 3,928&lt;br&gt;nn%: id 100%&lt;br&gt;2023-10-20 to 2026-01-14" vertex="1">
+          <mxGeometry height="65" width="190" x="2265" y="402" as="geometry" />
+        </mxCell>
+        <mxCell id="card_brand_fees" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F6B26B;strokeColor=#E69138;fontColor=#000000;" value="card_brand_fees&lt;br&gt;rows: 21,359&lt;br&gt;nn%: point_of_sale_id 100%&lt;br&gt;2023-10-20 to 2026-01-13" vertex="1">
+          <mxGeometry height="65" width="170" x="2427" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="transactions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8E7CC3;strokeColor=#5D4E8C;fontColor=#FFFFFF;" value="transactions&lt;br&gt;rows: 65,464&lt;br&gt;nn%: fin_op_id 74.09%, installment_id 8.66%&lt;br&gt;2023-02-03 to 2026-01-15" vertex="1">
+          <mxGeometry height="70" width="260" x="1643" y="793.75" as="geometry" />
+        </mxCell>
+        <mxCell id="registries" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8E7CC3;strokeColor=#5D4E8C;fontColor=#FFFFFF;" value="registries&lt;br&gt;rows: 48,927&lt;br&gt;nn%: transaction_id 99.13%&lt;br&gt;2023-02-03 to 2026-01-14" vertex="1">
+          <mxGeometry height="80" width="180" x="1691" y="1006" as="geometry" />
+        </mxCell>
+        <mxCell id="fees" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8E7CC3;strokeColor=#5D4E8C;fontColor=#FFFFFF;" value="fees&lt;br&gt;rows: 64,572&lt;br&gt;nn%: transaction_id 100%&lt;br&gt;2023-02-03 to 2026-01-14" vertex="1">
+          <mxGeometry height="67.5" width="180" x="2076" y="786" as="geometry" />
+        </mxCell>
+        <mxCell id="installments" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="&lt;b&gt;installments&lt;/b&gt;&lt;br&gt;rows: 437,012&lt;br&gt;nn%: installmentable_id 100%, type 100%&lt;br&gt;2022-09-14 to 2024-03-26" vertex="1">
+          <mxGeometry height="80" width="270" x="2094" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_books" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="&lt;b&gt;payment_books&lt;/b&gt;&lt;br&gt;rows: 4,881&lt;br&gt;nn%: id 100%&lt;br&gt;2022-11-09 to 2024-01-29" vertex="1">
+          <mxGeometry height="67.5" width="160" x="2413" y="793.75" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_means" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8E7CC3;strokeColor=#5D4E8C;fontColor=#FFFFFF;" value="payment_means&lt;br&gt;rows: 273,906&lt;br&gt;nn%: fin_op_id 100%&lt;br&gt;2024-01-30 to 2026-01-14" vertex="1">
+          <mxGeometry height="77.5" width="180" x="1209" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="procedure_commissions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6AA84F;strokeColor=#38761D;fontColor=#FFFFFF;" value="procedure_commissions&lt;br&gt;rows: 12,527&lt;br&gt;nn%: procedure_type_id 100%&lt;br&gt;2023-11-29 to 2026-01-14" vertex="1">
+          <mxGeometry height="70" width="210" x="-161" y="338" as="geometry" />
+        </mxCell>
+        <mxCell id="payfac_transactions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d80073;strokeColor=#A50040;fontColor=#ffffff;" value="payfac_transactions&lt;br&gt;rows: 35,950&lt;br&gt;nn%: payfac_transaction_id 100%&lt;br&gt;2025-05-02 to 2025-11-28" vertex="1">
+          <mxGeometry height="70" width="260" x="2137" y="956" as="geometry" />
+        </mxCell>
+        <mxCell id="source_payfac_transactions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d80073;strokeColor=#A50040;fontColor=#ffffff;" value="source_payfac_transactions&lt;br&gt;rows: 35,950&lt;br&gt;nn%: payfac_transaction_id 100%&lt;br&gt;2025-05-02 to 2025-11-28" vertex="1">
+          <mxGeometry height="70" width="260" x="2430" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_statements" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8E7CC3;strokeColor=#5D4E8C;fontColor=#FFFFFF;" value="payment_statements&lt;br&gt;rows: 829,148&lt;br&gt;nn%: fin_op_id 100%, budget_id 23.31%, procedure_id 23.72%&lt;br&gt;2024-10-07 to 2026-01-15" vertex="1">
+          <mxGeometry height="90" width="280" x="606" y="888" as="geometry" />
+        </mxCell>
+        <mxCell id="procedure_checkouts" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F6B26B;strokeColor=#E69138;fontColor=#000000;" value="procedure_checkouts&lt;br&gt;rows: 232,948&lt;br&gt;nn%: procedure_id 100%, pos_id 9.41%, registry_id 90.74%&lt;br&gt;2024-09-30 to 2026-01-15" vertex="1">
+          <mxGeometry height="80" width="280" x="1814" y="414" as="geometry" />
+        </mxCell>
+        <mxCell id="receipts" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8E7CC3;strokeColor=#5D4E8C;fontColor=#FFFFFF;" value="receipts&lt;br&gt;rows: 5,584&lt;br&gt;nn%: registry_id 100%, fin_op_id 99.91%&lt;br&gt;2024-08-29 to 2026-01-15" vertex="1">
+          <mxGeometry height="70" width="220" x="1771" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="new_bank_slips" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="new_bank_slips&lt;br&gt;rows: 202,193&lt;br&gt;nn%: payment_mean_id 100%&lt;br&gt;2022-11-11 to 2026-01-15" vertex="1">
+          <mxGeometry height="70" width="220" x="819" y="1139" as="geometry" />
+        </mxCell>
+        <mxCell id="new_credits" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="new_credits&lt;br&gt;rows: 72,246&lt;br&gt;nn%: payment_mean_id 100%&lt;br&gt;2023-07-03 to 2026-01-15" vertex="1">
+          <mxGeometry height="70" width="220" x="1239" y="1139" as="geometry" />
+        </mxCell>
+        <mxCell id="credits" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="&lt;b&gt;credits&lt;br&gt;&lt;/b&gt;rows: 16,408&lt;br&gt;nn%: budget_id 8.99%&lt;br&gt;2023-03-04 to 2024-01-29" vertex="1">
+          <mxGeometry height="60" width="200" x="1323" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="orders" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6AA84F;strokeColor=#2F5597;fontColor=#FFFFFF;" value="orders&lt;br&gt;rows: 1,028&lt;br&gt;nn%: budget_id 1.07%&lt;br&gt;2023-09-27 to 2026-01-14" vertex="1">
+          <mxGeometry height="60" width="200" x="1117" y="-60" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="budgets" style="endArrow=block;html=1;rounded=0;" target="financial_registries" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="financial_registries" style="endArrow=block;html=1;rounded=0;" target="financial_operations" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="financial_registries" style="endArrow=block;html=1;rounded=0;" target="remote_transactions" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="financial_registries" style="endArrow=block;html=1;rounded=0;" target="procedures" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="budgets" style="endArrow=block;html=1;rounded=0;" target="budgeted_procedures" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="budgeted_procedures" style="endArrow=block;html=1;rounded=0;" target="procedures" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="budgets" style="endArrow=block;html=1;rounded=0;" target="commissions" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="budgets" style="endArrow=block;html=1;rounded=0;" target="revenues" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="budgets" style="endArrow=block;html=1;rounded=0;" target="budget_checkouts" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="budget_checkouts" style="endArrow=block;html=1;rounded=0;" target="financial_registries" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="budget_checkouts" style="endArrow=block;html=1;rounded=0;" target="points_of_sale" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="remote_transactions" style="endArrow=block;html=1;rounded=0;" target="points_of_sale" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="card_brand_fees" style="endArrow=block;html=1;rounded=0;" target="points_of_sale" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="transactions" style="endArrow=block;html=1;rounded=0;" target="financial_operations" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="transactions" style="endArrow=block;html=1;rounded=0;" target="installments" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="registries" style="endArrow=block;html=1;rounded=0;" target="transactions" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="fees" style="endArrow=block;html=1;rounded=0;" target="transactions" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="payment_means" style="endArrow=block;html=1;rounded=0;" target="financial_operations" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="installments" style="endArrow=block;html=1;rounded=0;" target="payment_books" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="procedure_commissions" style="dashed=1;endArrow=block;html=1;rounded=0;" target="budgeted_procedures" value="N:N?">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="procedure_commissions" style="dashed=1;endArrow=block;html=1;rounded=0;" target="procedures" value="N:N?">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="payment_statements" style="endArrow=block;html=1;rounded=0;" target="financial_operations" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="payment_statements" style="endArrow=block;html=1;rounded=0;" target="budgets" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" edge="1" parent="1" source="payment_statements" style="endArrow=block;html=1;rounded=0;" target="procedures" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" edge="1" parent="1" source="receipts" style="endArrow=block;html=1;rounded=0;" target="financial_registries" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" edge="1" parent="1" source="receipts" style="endArrow=block;html=1;rounded=0;" target="financial_operations" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" edge="1" parent="1" source="procedure_checkouts" style="endArrow=block;html=1;rounded=0;" target="procedures" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e28" edge="1" parent="1" source="procedure_checkouts" style="endArrow=block;html=1;rounded=0;" target="points_of_sale" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" edge="1" parent="1" source="procedure_checkouts" style="endArrow=block;html=1;rounded=0;" target="financial_registries" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e30" edge="1" parent="1" source="new_bank_slips" style="endArrow=block;html=1;rounded=0;" target="payment_means" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" edge="1" parent="1" source="new_credits" style="endArrow=block;html=1;rounded=0;" target="payment_means" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" edge="1" parent="1" source="credits" style="endArrow=block;html=1;rounded=0;" target="budgets" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" edge="1" parent="1" source="orders" style="endArrow=block;html=1;rounded=0;" target="budgets" value="N:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note_status_drift" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#000000;" value="DRIFT STATUS (budgets)&lt;br&gt;`draft` cresce forte a partir de 2024-06/07&lt;br&gt;`created` ganha peso a partir de 2025-05&lt;br&gt;`pending` perde participacao desde 2024-07&lt;br&gt;`finished` segue como proxy de aprovado" vertex="1">
+          <mxGeometry height="110" width="360" x="-189" y="-41" as="geometry" />
+        </mxCell>
+        <mxCell id="note_metadata_drift" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#000000;" value="DRIFT METADATA (budgets)&lt;br&gt;`metadata.checkouts` e `metadata.procedure_commissions` mudam cobertura em 2024-06/07 e 2025-02/03&lt;br&gt;impacta comparacao historica" vertex="1">
+          <mxGeometry height="80" width="360" x="-181" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="note_installments_drift" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#000000;" value="DRIFT PARCELAMENTO (financial_registries)&lt;br&gt;`installments_number = 0` vira padrao a partir de 2025-06&lt;br&gt;antes havia mix NULL/1/2+; possivel default/ausencia de dado" vertex="1">
+          <mxGeometry height="90" width="360" x="193" y="-31" as="geometry" />
+        </mxCell>
+        <mxCell id="note_pos_drift" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#000000;" value="DRIFT POS (budget_checkouts)&lt;br&gt;`point_of_sale_id` cai para ~0% a partir de 2025-06&lt;br&gt;ligacao budget → POS via checkout degrada no periodo" vertex="1">
+          <mxGeometry height="90" width="360" x="203" y="98" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

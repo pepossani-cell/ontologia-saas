@@ -1,0 +1,11 @@
+select
+    ID,
+    FINANCIAL_OPERATION_ID,
+    CREATED_AT,
+    UPDATED_AT,
+    CLINIC_ID,
+    __HEVO__DATABASE_NAME,
+    __HEVO__SCHEMA_NAME,
+    __HEVO__INGESTED_AT,
+    __HEVO__LOADED_AT
+from capim_data.DASH_PRODUCTION.payment_means

@@ -1,0 +1,21 @@
+select
+    ID,
+    CLINIC_ID,
+    BUDGET_ID,
+    FINANCIAL_OPERATION_ID,
+    AMOUNT,
+    PAYMENT_DATE,
+    PAYMENT_METHOD,
+    CARD_BRAND,
+    NUMBER,
+    PROCEDURE_ID,
+    CREATED_AT,
+    UPDATED_AT,
+    DISCARDED_AT,
+    FEE_AMOUNT,
+    COMMISSION_AMOUNT,
+    __HEVO__DATABASE_NAME,
+    __HEVO__SCHEMA_NAME,
+    __HEVO__INGESTED_AT,
+    __HEVO__LOADED_AT
+from capim_data.DASH_PRODUCTION.payment_statements

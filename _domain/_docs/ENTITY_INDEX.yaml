@@ -1,0 +1,616 @@
+# ENTITY_INDEX.yaml
+# Índice estruturado de entidades refatoradas para descoberta agêntica
+# Criado: 2026-01-29
+# Última atualização: 2026-01-29
+
+version: "1.0"
+last_verified: "2026-01-29"
+
+# Lista de entidades com metadados básicos para descoberta rápida
+entities:
+
+  - name: BUDGETS
+    domain: NEGOCIAÇÃO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 466224
+    temporal_window:
+      start: "2022-08-05"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/BUDGETS_SEMANTIC.md"
+    original_doc: "docs/reference/BUDGETS.md"
+    failure_modes:
+      - drift_temporal_status
+      - metadata_evolution
+      - amounts_in_centavos
+
+  - name: PROCEDURES
+    domain: CLÍNICO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 7688570
+    temporal_window:
+      start: "2022-08-05"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/PROCEDURES_SEMANTIC.md"
+    original_doc: "docs/reference/PROCEDURES.md"
+    failure_modes:
+      - drift_temporal_volume
+      - amounts_in_centavos
+      - done_at_inverted
+      - done_at_sentinel
+      - time_slot_very_sparse
+      - import_spikes
+
+  - name: PATIENTS
+    domain: CADASTRO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 7066299
+    temporal_window:
+      start: "2022-07-28"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/PATIENTS_SEMANTIC.md"
+    original_doc: "docs/reference/PATIENTS.md"
+    failure_modes:
+      - pii_masked
+      - birthdate_sparse
+      - clinic_scope
+
+  - name: REGISTRIES
+    domain: FINANCEIRO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 49660
+    temporal_window:
+      start: "2023-02-03"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/REGISTRIES_SEMANTIC.md"
+    original_doc: "docs/reference/REGISTRIES.md"
+    failure_modes:
+      - minimal_schema
+      - late_start
+
+  - name: TIME_SLOTS
+    domain: AGENDA
+    grain: id
+    trust_level: CANONICAL
+    total_records: 16906488
+    temporal_window:
+      start: "2022-07-28"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/TIME_SLOTS_SEMANTIC.md"
+    original_doc: "docs/reference/TIME_SLOTS.md"
+    failure_modes:
+      - sentinel_dates
+      - duration_anomalies
+      - attended_tri_state
+      - import_spikes
+      - event_kind_distortion
+
+  - name: PROCEDURE_TYPES
+    domain: CLÍNICO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 17497010
+    temporal_window:
+      start: "2022-08-05"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/PROCEDURE_TYPES_SEMANTIC.md"
+    original_doc: "docs/reference/PROCEDURE_TYPES.md"
+    failure_modes:
+      - base_value_sparse
+      - base_value_consistency
+      - code_non_unique
+
+  - name: EVOLUTIONS
+    domain: CLÍNICO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 68083
+    temporal_window:
+      start: "2025-06-23"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/EVOLUTIONS_SEMANTIC.md"
+    original_doc: "docs/reference/EVOLUTIONS.md"
+    failure_modes:
+      - free_text_semantic_overlap
+      - late_start_2025
+
+  - name: ANNOTATIONS
+    domain: CLÍNICO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 1556713
+    temporal_window:
+      start: "2022-09-21"  # Via updated_at
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/ANNOTATIONS_SEMANTIC.md"
+    original_doc: "docs/reference/ANNOTATIONS.md"
+    failure_modes:
+      - sentinel_created_at
+      - substitute_observations
+      - content_overlap
+
+  - name: FINANCIAL_REGISTRIES
+    domain: FINANCEIRO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 6089061
+    temporal_window:
+      start: "2022-11-11"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/FINANCIAL_REGISTRIES_SEMANTIC.md"
+    original_doc: "docs/reference/FINANCIAL_REGISTRIES.md"
+    failure_modes:
+      - orphaned_operations
+      - multiplicity_drift
+      - missing_revenue_finregs
+      - outstanding_balance_nulls
+
+  - name: FINANCIAL_OPERATIONS
+    domain: FINANCEIRO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 6555335
+    temporal_window:
+      start: "2022-09-14"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/FINANCIAL_OPERATIONS_SEMANTIC.md"
+    original_doc: "docs/reference/FINANCIAL_OPERATIONS.md"
+    failure_modes:
+      - orphaned_registries
+      - amounts_in_centavos
+      - reverse_linkage_failure
+
+  - name: TRANSACTIONS
+    domain: FINANCEIRO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 66547
+    temporal_window:
+      start: "2023-02-03"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/TRANSACTIONS_SEMANTIC.md"
+    original_doc: "docs/reference/TRANSACTIONS.md"
+    failure_modes:
+      - amounts_in_centavos
+      - high_null_external_id
+
+  - name: RECEIPTS
+    domain: FINANCEIRO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 5869
+    temporal_window:
+      start: "2024-08-29"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/RECEIPTS_SEMANTIC.md"
+    original_doc: "docs/reference/RECEIPTS.md"
+    failure_modes:
+      - extremely_low_coverage
+      - sentinel_payment_date
+
+  - name: PAYMENT_STATEMENTS
+    domain: FINANCEIRO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 868447
+    temporal_window:
+      start: "2024-10-07"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/PAYMENT_STATEMENTS_SEMANTIC.md"
+    original_doc: "docs/reference/PAYMENT_STATEMENTS.md"
+    failure_modes:
+      - sentinel_payment_date
+      - sparse_procedure_id
+      - fee_materialization
+      - inconsistent_card_brand
+
+  - name: USERS
+    domain: BASE
+    grain: id
+    trust_level: CANONICAL
+    total_records: 74119
+    temporal_window:
+      start: "2022-07-21"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/USERS_SEMANTIC.md"
+    original_doc: "docs/reference/USERS.md"
+    failure_modes:
+      - pii_sensitivity
+      - role_homogenization
+
+  - name: PATIENTS
+    domain: BASE
+    grain: id
+    trust_level: CANONICAL
+    total_records: 7059122
+    temporal_window:
+      start: "2022-07-28"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/PATIENTS_SEMANTIC.md"
+    original_doc: "docs/reference/PATIENTS.md"
+    failure_modes:
+      - pii_masked
+      - binary_birthdate
+      - clinic_scope
+
+  - name: CLINIC_DIM_V1
+    domain: BASE
+    grain: clinic_id
+    trust_level: CANONICAL
+    total_records: 19632
+    temporal_window:
+      start: "SNAPSHOT"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/CLINIC_DIM_V1_SEMANTIC.md"
+    original_doc: "docs/reference/CLINIC_DIM_V1.md"
+    failure_modes:
+      - snapshot_only
+      - as_of_mismatch
+
+  - name: BUDGETED_PROCEDURES
+    domain: ORÇAMENTO
+    grain: id
+    trust_level: DEPRECATED_AS_SOURCE
+    total_records: 1178124
+    temporal_window:
+      start: "2022-09-16"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/BUDGETED_PROCEDURES_SEMANTIC.md"
+    original_doc: "docs/reference/BUDGETED_PROCEDURES.md"
+    failure_modes:
+      - low_coverage
+      - metadata_superiority
+
+  - name: BUDGET_CHECKOUTS
+    domain: ORÇAMENTO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 151788
+    temporal_window:
+      start: "2024-02-22"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/BUDGET_CHECKOUTS_SEMANTIC.md"
+    original_doc: "docs/reference/BUDGET_CHECKOUTS.md"
+    failure_modes:
+      - incomplete_finreg_generation
+      - multiplicity_1_to_N
+
+  - name: PROCEDURE_CHECKOUTS
+    domain: EXECUÇÃO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 238430
+    temporal_window:
+      start: "2024-09-30"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/PROCEDURE_CHECKOUTS_SEMANTIC.md"
+    original_doc: "docs/reference/PROCEDURE_CHECKOUTS.md"
+    failure_modes:
+      - inconsistent_card_brand
+      - early_history_gap
+
+  - name: COMMISSIONS
+    domain: FINANCEIRO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 45235
+    temporal_window:
+      start: "2023-11-10"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/COMMISSIONS_SEMANTIC.md"
+    original_doc: "docs/reference/COMMISSIONS.md"
+    failure_modes:
+      - metadata_discrepancy
+      - sparse_procedure_link
+
+  - name: PROCEDURE_COMMISSIONS
+    domain: FINANCEIRO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 12712
+    temporal_window:
+      start: "2023-11-29"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/PROCEDURE_COMMISSIONS_SEMANTIC.md"
+    original_doc: "docs/reference/PROCEDURE_COMMISSIONS.md"
+    failure_modes:
+      - percentage_scale_drift
+      - non_exclusive_mechanics
+
+  - name: CARD_BRAND_FEES
+    domain: FINANCEIRO
+    grain: "(point_of_sale_id, brand)"
+    trust_level: CANONICAL
+    total_records: 21359
+    temporal_window:
+      start: "2023-10-20"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/CARD_BRAND_FEES_SEMANTIC.md"
+    original_doc: "docs/reference/CARD_BRAND_FEES.md"
+    failure_modes:
+      - manual_entry_error
+      - brand_variation_missing
+
+  - name: POINTS_OF_SALE
+    domain: FINANCEIRO
+    grain: id
+    trust_level: CANONICAL
+    total_records: 3929
+    temporal_window:
+      start: "2023-10-20"
+      end: "2026-01-29"
+    semantic_doc: "_docs/reference/POINTS_OF_SALE_SEMANTIC.md"
+    original_doc: "docs/reference/POINTS_OF_SALE.md"
+    failure_modes:
+      - serial_number_missing
+      - anticipation_fee_sparse
+
+  - name: TAG_RECEIVABLES_AGENDAS
+    domain: FINANCEIRO
+    grain: "(clinic_id, due_date, payment_scheme, status, debtor)"
+    trust_level: CANONICAL
+    total_records: 86287
+    temporal_window:
+      start: "2021-06-29"
+      end: "2026-01-09"
+    semantic_doc: "_docs/reference/TAG_RECEIVABLES_AGENDAS_SEMANTIC.md"
+    original_doc: "docs/reference/TAG_RECEIVABLES_AGENDAS.md"
+    failure_modes:
+      - amount_zero_grid
+      - status_not_equivalent
+
+  - name: DOCUMENTS
+    domain: DOCUMENTOS
+    grain: id
+    trust_level: CANONICAL
+    total_records: 1494299
+    temporal_window:
+      start: "2022-08-05"
+      end: "2026-01-21"
+    semantic_doc: "_docs/reference/DOCUMENTS_SEMANTIC.md"
+    original_doc: "docs/reference/DOCUMENTS.md"
+    failure_modes:
+      - high_author_nulls
+      - folder_structure_unused
+
+  - name: DOCUMENT_TEMPLATES
+    domain: DOCUMENTOS
+    grain: id
+    trust_level: CANONICAL
+    total_records: 9383
+    temporal_window:
+      start: "2024-07-30"
+      end: "2026-01-21"
+    semantic_doc: "_docs/reference/DOCUMENT_TEMPLATES_SEMANTIC.md"
+    original_doc: "docs/reference/DOCUMENT_TEMPLATES.md"
+    failure_modes:
+      - high_discard_rate
+      - content_bloat
+
+  - name: SIGNED_DOCUMENTS
+    domain: DOCUMENTOS
+    grain: id
+    trust_level: CANONICAL
+    total_records: 118922
+    temporal_window:
+      start: "2023-05-08"
+      end: "2026-01-21"
+    semantic_doc: "_docs/reference/SIGNED_DOCUMENTS_SEMANTIC.md"
+    original_doc: "docs/reference/SIGNED_DOCUMENTS.md"
+    failure_modes:
+      - external_status_sync
+      - generation_failure
+
+  - name: DOCUMENT_SIGNERS
+    domain: DOCUMENTOS
+    grain: id
+    trust_level: CANONICAL
+    total_records: 140990
+    temporal_window:
+      start: "2023-05-08"
+      end: "2026-01-21"
+    semantic_doc: "_docs/reference/DOCUMENT_SIGNERS_SEMANTIC.md"
+    original_doc: "docs/reference/DOCUMENT_SIGNERS.md"
+    failure_modes:
+      - auth_uncertainty
+      - status_nulls
+
+  - name: MIGRATION_SOLICITATIONS
+    domain: ONBOARDING
+    grain: id
+    trust_level: CANONICAL
+    total_records: 8018
+    temporal_window:
+      start: "2023-11-01"
+      end: "2026-01-21"
+    semantic_doc: "_docs/reference/MIGRATION_SOLICITATIONS_SEMANTIC.md"
+    original_doc: "docs/reference/MIGRATION_SOLICITATIONS.md"
+    failure_modes:
+      - hubspot_integration_gap
+      - step_flow_inconsistency
+
+  - name: MIGRATION_SOLICITATION_FILES
+    domain: ONBOARDING
+    grain: id
+    trust_level: CANONICAL
+    total_records: 7599
+    temporal_window:
+      start: "2024-11-04"
+      end: "2026-01-21"
+    semantic_doc: "_docs/reference/MIGRATION_SOLICITATION_FILES_SEMANTIC.md"
+    original_doc: "docs/reference/MIGRATION_SOLICITATION_FILES.md"
+    failure_modes:
+      - explicit_fk_missing
+      - short_retention
+
+  - name: CLINIC_ACCREDITATIONS
+    domain: ONBOARDING
+    grain: id
+    trust_level: CANONICAL
+    total_records: 20316
+    temporal_window:
+      start: "2022-03-03"
+      end: "2026-01-22"
+    semantic_doc: "_docs/reference/CLINIC_ACCREDITATIONS_SEMANTIC.md"
+    original_doc: "docs/reference/CLINIC_ACCREDITATIONS.md"
+    failure_modes:
+      - incomplete_funnel
+      - duplicate_flow
+
+  - name: SOURCE_FINANCE_ACCREDITATIONS
+    domain: ONBOARDING
+    grain: finance_accreditation_id
+    trust_level: CANONICAL
+    total_records: 15230
+    temporal_window:
+      start: "2023-06-19"
+      end: "2026-01-22"
+    semantic_doc: "_docs/reference/SOURCE_FINANCE_ACCREDITATIONS_SEMANTIC.md"
+    original_doc: "docs/reference/SOURCE_FINANCE_ACCREDITATIONS.md"
+    failure_modes:
+      - sensitive_data_exposure
+      - score_sparseness
+
+  - name: AVAILABILITIES
+    domain: AGENDA
+    grain: id
+    trust_level: CANONICAL
+    total_records: 72128
+    temporal_window:
+      start: "2023-01-06"
+      end: "2026-01-21"
+    semantic_doc: "_docs/reference/AVAILABILITIES_SEMANTIC.md"
+    original_doc: "docs/reference/AVAILABILITIES.md"
+    failure_modes:
+      - adoption_gap
+      - default_state_illusion
+
+  - name: WORKING_INTERVALS
+    domain: AGENDA
+    grain: id
+    trust_level: CANONICAL
+    total_records: 30852
+    temporal_window:
+      start: "2023-01-06"
+      end: "2026-01-21"
+    semantic_doc: "_docs/reference/WORKING_INTERVALS_SEMANTIC.md"
+    original_doc: "docs/reference/WORKING_INTERVALS.md"
+    failure_modes:
+      - low_utilization
+      - overlap_risk
+
+  - name: MARKERS
+    domain: AGENDA
+    grain: id
+    trust_level: CANONICAL
+    total_records: 112252
+    temporal_window:
+      start: "2024-08-23"
+      end: "2026-01-21"
+    semantic_doc: "_docs/reference/MARKERS_SEMANTIC.md"
+    original_doc: "docs/reference/MARKERS.md"
+    failure_modes:
+      - clutter_names
+      - default_dominance
+
+  - name: TIME_SLOT_MARKERS
+    domain: AGENDA
+    grain: id
+    trust_level: CANONICAL
+    total_records: 913103
+    temporal_window:
+      start: "2024-09-09"
+      end: "2026-01-21"
+    semantic_doc: "_docs/reference/TIME_SLOT_MARKERS_SEMANTIC.md"
+    original_doc: "docs/reference/TIME_SLOT_MARKERS.md"
+    failure_modes:
+      - sparse_usage
+      - short_history
+
+  - name: POS_ORDERS
+    domain: POS
+    layer: SOURCE
+    grain: id
+    trust_level: CANONICAL
+    total_records: 2332
+    temporal_window:
+      start: "TRANSACTIONAL"
+      end: "2026-02-06"
+    semantic_doc: "_docs/reference/POS_ORDERS_SEMANTIC.md"
+    agentic_doc: "_docs/reference/POS_ORDERS.md"
+    failure_modes:
+      - address_additional_info_sparse
+      - delivery_logistics_sparse
+      - pos_serial_numbers_null_until_delivery
+
+  - name: CAPIM_POS
+    domain: POS
+    layer: DERIVED
+    grain: clinic_id
+    trust_level: CANONICAL
+    total_records: 2223
+    temporal_window:
+      start: "SNAPSHOT"
+      end: "2026-02-06"
+    semantic_doc: "_docs/reference/CAPIM_POS_SEMANTIC.md"
+    agentic_doc: "_docs/reference/CAPIM_POS.md"
+    failure_modes:
+      - activation_rate_68pct
+      - tag_settlement_coverage_50pct
+      - accreditation_approved_73pct_fill
+      - current_month_amounts_relative_to_processing_date
+
+# Entidades derivadas (views criadas pelo projeto)
+derived_entities:
+
+  - name: BUDGETS_METADATA_PROCEDURES_V1
+    source_type: DERIVED
+    schema: POSSANI_SANDBOX
+    depends_on: [BUDGETS]
+    doc: null  # Ainda não refatorado
+
+  - name: BUDGETS_METADATA_CHECKOUTS_V1
+    source_type: DERIVED
+    schema: POSSANI_SANDBOX
+    depends_on: [BUDGETS]
+    doc: null  # Ainda não refatorado
+
+  - name: CAPIM_POS_ENHANCED_V1
+    source_type: DERIVED
+    schema: POSSANI_SANDBOX
+    depends_on: [CAPIM_POS, PAYFAC_TRANSACTIONS]
+    grain: clinic_id
+    total_records: 2315
+    created_at: "2026-02-06"
+    updated_at: "2026-02-06"
+    purpose: "CAPIM_POS com colunas derivadas de abandono, ativação via PayFac, padrões de transação e flags de auditoria"
+    derived_columns:
+      - abandonment_stage  # Categoriza anticipation_type NULL por status
+      - is_active_lenient  # >=2 txn PayFac
+      - is_active_strict   # >=5 txn PayFac
+      - transaction_pattern  # Padrão das 3 primeiras transações (TEST_THEN_REAL, REAL_FROM_START, etc)
+      - first_txn_amount   # Valor da 1ª transação
+      - second_txn_amount  # Valor da 2ª transação
+      - third_txn_amount   # Valor da 3ª transação
+      - payfac_n_transactions
+      - payfac_n_days_with_txn
+      - payfac_total_volume
+      - payfac_first_txn_date
+      - payfac_last_txn_date
+      - payfac_days_since_last_txn
+      - system_payfac_mismatch  # Flag de auditoria
+    transaction_patterns:
+      - TEST_PATTERN_1X_LOW  # 1 teste baixo, parou (7%)
+      - TEST_PATTERN_2X_LOW  # 2 testes baixos seguidos (1%)
+      - TEST_PATTERN_3X_LOW  # 3 testes baixos seguidos (3%)
+      - TEST_THEN_REAL       # Teste inicial + transações reais (37% - DOMINANTE)
+      - REAL_FROM_START      # Transações reais desde início (31%)
+      - LOW_START            # Primeira txn R$10-100
+      - NO_TRANSACTIONS      # Sem transações PayFac
+      - OTHER                # Outros padrões
+    sql: "queries/views/create_view_capim_pos_enhanced_v1.sql"
+    doc: "_docs/reference/CAPIM_POS_SEMANTIC.md#views-criadas"
+    performance_note: "View pesada devido a ROW_NUMBER window function nas 3 primeiras txn"

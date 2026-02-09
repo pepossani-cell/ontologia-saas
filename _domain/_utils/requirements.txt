@@ -1,0 +1,7 @@
+# Dependências para a refatoração espelhada do ontologia-cf
+# Instalar com: pip install -r requirements.txt
+
+snowflake-connector-python>=3.0.0
+pandas>=2.0.0
+python-dotenv>=1.0.0
+pyarrow>=14.0.0

@@ -1,0 +1,10 @@
+month,active_clinics,is_partial
+2025-06-01,10,False
+2025-07-01,52,False
+2025-08-01,149,False
+2025-09-01,441,False
+2025-10-01,661,False
+2025-11-01,845,False
+2025-12-01,1150,False
+2026-01-01,1364,False
+2026-02-01,1106,True

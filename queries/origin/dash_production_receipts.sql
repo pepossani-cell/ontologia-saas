@@ -1,0 +1,23 @@
+select
+    ID,
+    CLINIC_ID,
+    PATIENT_ID,
+    DENTIST_ID,
+    FINANCIAL_REGISTRY_ID,
+    FINANCIAL_OPERATION_ID,
+    KIND,
+    STATUS,
+    CPF,
+    CNPJ,
+    DESCRIPTION,
+    AMOUNT,
+    PAYMENT_DATE,
+    DISCARDED_AT,
+    CREATED_AT,
+    UPDATED_AT,
+    SEQUENCE,
+    __HEVO__DATABASE_NAME,
+    __HEVO__SCHEMA_NAME,
+    __HEVO__INGESTED_AT,
+    __HEVO__LOADED_AT
+from capim_data.DASH_PRODUCTION.receipts

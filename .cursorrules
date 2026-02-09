@@ -1,0 +1,226 @@
+# SAAS Domain Rules (Clinic Operations)
+
+> **EXTENDS**: `../capim-meta-ontology/.cursorrules` (global rules)  
+> **Domain**: SAAS (Clinic Operations)  
+> **Last Updated**: 2026-02-03
+
+---
+
+## 1. Domain Context
+
+You are working on the **SAAS domain** (Clinic Operations), which manages:
+- Clinics (registration, accreditation, configuration)
+- Patients (CRM, documents, history)
+- Schedules (time slots, availabilities, appointments)
+- Budgets (procedures, checkouts, financial operations)
+- Financial Operations (registries, transactions)
+
+**Entry point**: `_domain/START_HERE.md`
+
+---
+
+## 1b. Data Layers (SAAS-Specific Mapping)
+
+**⚠️ CRITICAL**: This project has TWO types of data. ALWAYS identify the layer before investigating.
+
+### Layer → Schema Mapping
+
+| Layer | Schemas | Owner | Trust |
+|:---|:---|:---|:---|
+| **SOURCE** | `CAPIM_DATA.DASH_PRODUCTION.*`<br>`CAPIM_DATA.SOURCE_STAGING.*`<br>`CAPIM_DATA.CAPIM_ANALYTICS.*` | Data Engineering | **VERIFY** — may have undocumented bugs |
+| **SANDBOX** | `CAPIM_DATA_DEV.POSSANI_SANDBOX.*` | This Project | **THIS_PROJECT_OWNS** — we control and document |
+
+### Behavioral Rules
+
+1. **When investigating SOURCE entities**:
+   - Assume nothing is correct until validated Snowflake-first
+   - Check `docs/reference/*.md` for known issues and failure_modes
+   - Document any new findings
+
+2. **When investigating SANDBOX entities**:
+   - These are OUR corrections/enrichments of SOURCE
+   - Check `queries/views/create_view_*.sql` for transformation logic
+   - See `derived_entities` section in ENTITY_INDEX.yaml
+
+### Quick Reference
+
+```
+SOURCE (Data Eng owns, VERIFY):
+  - BUDGETS, PROCEDURES, PATIENTS, TIME_SLOTS
+  - FINANCIAL_REGISTRIES, FINANCIAL_OPERATIONS
+  - POINTS_OF_SALE, CLINIC_ACCREDITATIONS
+
+SANDBOX (This project owns):
+  - BUDGETS_METADATA_PROCEDURES_V1
+  - BUDGETS_METADATA_CHECKOUTS_V1
+  - CLINIC_DIM_V1 (snapshot)
+```
+
+---
+
+## 2. Domain-Specific Skills
+
+This project has domain skills in `.cursor/skills/` (STRUCTURE_CREATED, not yet implemented):
+
+**Planned Skills**:
+- **@validate-saas-contracts** (P1): Validate budget/procedure contracts for semantic consistency
+- **@formalize-saas-finding** (P2): Progressive formalization of EDA findings
+- **@analyze-financial-ops** (P4): Deep dive analysis of financial operations
+- **@detect-saas-drift** (P3): Detect drift in SAAS entities
+
+**Core skills** (from `capim-meta-ontology`):
+- @session-start, @session-end, @debate, @curate-memory
+
+**Shared skills** (from `capim-meta-ontology`):
+- @investigate-entity, @validate-axioms, @clinic-health-check
+- @eda-workflow (planned), @detect-drift (planned)
+
+**Reference**: `.cursor/skills/README.md` for details
+
+---
+
+## 3. Execution & Methodology (Snowflake-first + EDA-first)
+
+### Snowflake-first (Execution)
+
+**Extends global Snowflake-first protocol**:
+- Execute queries directly in Snowflake to validate hypotheses
+- Prefer validation "where the data lives" vs Python reimplementations
+- Use `src/utils/snowflake_connection.py` for connections
+
+### Scratchpad Runner (Windows/PowerShell)
+
+**Avoid `python -c`** with long scripts (escaping issues).
+
+**Use versioned runner**:
+
+```bash
+# For EDA work
+python -m src.cli.run_scratchpad_block --scratchpad eda/<dominio>/scratchpad.sql --block <BLOCK_NAME>
+
+# For global investigations
+python -m src.cli.run_scratchpad_block --scratchpad queries/audit/scratchpad.sql --block <BLOCK_NAME>
+```
+
+**When printing long tables** (e.g., `pos_registry_source_mix`):
+- **Don't assume column names**
+- Validate `df.columns` first
+- Explicitly map columns when reusing via `UNION ALL` alignment
+
+### EDA-first (Anti-Bloat)
+
+**Don't proliferate** temporary SQL files (`investigate_v2.sql`, `temp_audit.sql`, `scratchpad_2.sql`).
+
+**Conduct Rule (NEW)**:
+- Every EDA must have its own scratchpad: `eda/<dominio>/scratchpad.sql`
+- When working in an EDA, **always use** that EDA's scratchpad (NOT global)
+- Global scratchpad `queries/audit/scratchpad.sql` reserved for quick cross-domain checks
+- Before commit: **revert** changes in scratchpads (they are transient)
+
+**If investigation stabilizes**:
+- Migrate to `queries/audit/<dominio>/...` (sanity, inventory, drift, validations)
+- OR to `docs/reference/...` (definitions, invariants, pitfalls)
+
+---
+
+## 3. Entity Investigation & Documentation Protocol
+
+**⚠️ INHERITED FROM GLOBAL**: See `../capim-meta-ontology/.cursorrules` § "ENTITY INVESTIGATION & DOCUMENTATION PROTOCOL" for complete mandatory steps.
+
+**Quick checklist for SAAS domain**:
+
+1. **Before starting**:
+   - [ ] Run `@session-start` (loads governance)
+   - [ ] Read existing entity doc as template (e.g., BUDGETS)
+   - [ ] Identify layer: SOURCE or SANDBOX?
+
+2. **Debate structure** (MANDATORY):
+   - [ ] Show plan to user: which files to create?
+   - [ ] Confirm: local only or cross-domain?
+   - [ ] Get approval before creating files
+
+3. **Document (Dual Protocol)**:
+   - [ ] Agentic: `_domain/_docs/reference/<ENTITY>.md`
+   - [ ] Semantic: `_domain/_docs/reference/<ENTITY>_SEMANTIC.md`
+
+4. **Register metadata**:
+   - [ ] `_domain/_docs/ENTITY_INDEX.yaml`
+   - [ ] `_domain/_docs/ENTITY_GRAPH.yaml`
+   - [ ] [If cross-domain] `capim-meta-ontology`
+
+5. **Debate & refine** (MANDATORY):
+   - [ ] Discuss ambiguities, business rules
+   - [ ] Refine semantic doc
+
+6. **Cleanup**:
+   - [ ] Delete temporary profiling queries
+   - [ ] No bloat
+
+**SAAS-specific investigation order**:
+
+1. `docs/reference/<ENTITY>.md` — Data dictionary (if exists)
+2. `_domain/_docs/reference/<ENTITY>_SEMANTIC.md` — Semantic doc
+3. `queries/origin/*<entity>*` — Canonical SQL
+4. `queries/views/**` — Normalized views (if applicable)
+5. `queries/audit/**` — Existing validations
+
+**Semantic Changes Require Contract Review**:
+- If changing semantics/definitions (universes, classes/buckets, "in month" logic, status, timestamps), **reread** relevant structural docs first
+- Practical criterion: "semantic change" = changing what a column/flag/class *means*, not just performance/format
+
+---
+
+## 4. EDA Bootstrap by Domain
+
+**Quick routing**: Consult `docs/how_to/README.md`
+
+**When starting work** in `eda/<dominio>/` or editing `eda/<dominio>/scratchpad.sql`:
+- Read `eda/<dominio>/README.md` first
+- If they exist, treat `eda/<dominio>/DECISION_TREE.md` and `eda/<dominio>/*_CONTRATO*.md` as **source of truth** (don't infer from SQL alone)
+- Avoid rereading README for every micro-action; reread when scope/semantics change
+
+---
+
+## 5. Timestamp Guardrail
+
+**`created_at` ≠ "event time"** in all contexts:
+
+- **Registry/Capacity entities** (e.g., `DASH_PRODUCTION.POINTS_OF_SALE`): `created_at` is **descriptive context** (first/last creation), NOT temporal anchor unless domain explicitly requires
+- Don't assume every `created_at` is cohort/anchor
+
+---
+
+## 6. Visualization Standards
+
+**Reference**: `docs/VISUALIZATION_STANDARDS.md (local copy, forked from capim-meta-ontology @ 2026-02-03)`
+
+**SAAS-specific**:
+- **EDA charts**: Dual panels for temporal analysis
+- **POS data**: Note MRI snapshots explicitly (not as-of)
+- **Budget charts**: Show value + count panels
+- **See shared doc** for complete code examples
+
+---
+
+## 7. Prompt Engineering (Figma Make / Vibe Coding)
+
+When user requests prompts for Figma Make or "vibe coding" flows:
+
+**MUST follow**: `docs/vibe coding guides/PLAYBOOK_PROMPTING.md`
+
+**Format**: TC-EBC (Task, Context, Elements/Behavior, Constraints)
+
+**Prefer short prompts** for iteration:
+- Objetivo (1 sentence)
+- Mudanças (max 3 items)
+- Não mudar
+- Critérios de aceite
+
+**Avoid** internal terms like "ontologia" visible in UI (use user-facing language).
+
+---
+
+**See global rules**: `../capim-meta-ontology/.cursorrules`  
+**See domain docs**: `_domain/START_HERE.md`  
+**See visualization standards**: `docs/VISUALIZATION_STANDARDS.md (local copy, forked from capim-meta-ontology @ 2026-02-03)`
+

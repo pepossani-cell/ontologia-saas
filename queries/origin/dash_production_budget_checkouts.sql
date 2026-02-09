@@ -1,0 +1,16 @@
+select
+    ID,
+    BUDGET_ID,
+    POINT_OF_SALE_ID,
+    CARD_BRAND,
+    CREATED_AT,
+    UPDATED_AT,
+    CLINIC_ID,
+    __HEVO__DATABASE_NAME,
+    __HEVO__SCHEMA_NAME,
+    __HEVO__INGESTED_AT,
+    __HEVO__LOADED_AT,
+    AUTOMATIC_SPLIT,
+    FINANCIAL_REGISTRY_ID,
+    PAYMENT_TYPE
+from capim_data.DASH_PRODUCTION.budget_checkouts

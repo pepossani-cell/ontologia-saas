@@ -1,0 +1,18 @@
+select
+    ID,
+    CLINIC_ID,
+    BUDGET_ID,
+    STATUS,
+    EXTERNAL_ID,
+    CREATED_AT,
+    UPDATED_AT,
+    TOTAL_AMOUNT,
+    __HEVO__DATABASE_NAME,
+    __HEVO__SCHEMA_NAME,
+    __HEVO__INGESTED_AT,
+    __HEVO__LOADED_AT,
+    CONTRACT_SIGNED_AT,
+    TAKE_RATE_AMOUNT,
+    DESCRIPTION,
+    REQUEST_ID
+from capim_data.DASH_PRODUCTION.credits

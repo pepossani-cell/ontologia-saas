@@ -1,0 +1,4 @@
+# Datasets CSV não são versionados
+# Regenere via queries SQL em queries/audit/tag_payfac_pos/
+
+*.csv

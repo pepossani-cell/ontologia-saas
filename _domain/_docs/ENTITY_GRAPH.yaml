@@ -1,0 +1,574 @@
+# ENTITY_GRAPH.yaml
+# Grafo de relacionamentos para multi-hop reasoning (Constitution §ONTOLOGY_ARCHITECTURE)
+# Criado: 2026-01-29
+# Última atualização: 2026-01-29
+
+version: "1.0"
+last_verified: "2026-01-29"
+
+# Propósito (conforme MEMORY_ARCHITECTURE_CONSTITUTION):
+# Habilitar agente a entender a "gramática" do projeto:
+# - Dependências entre entidades
+# - Efeitos cascata de mudanças
+# - Relacionamentos hierárquicos
+
+# Formato: source -> [targets] via campo_fk
+
+relationships:
+
+  # === BUDGETS ===
+  - source: BUDGETS
+    targets:
+      - entity: PATIENTS
+        via: patient_id
+        cardinality: N:1
+        
+      - entity: USERS
+        via: approved_by_user_id
+        cardinality: N:1
+        
+      - entity: USERS
+        via: created_by_user_id
+        cardinality: N:1
+        
+      - entity: USERS
+        via: dentist_id
+        cardinality: N:1
+        
+      - entity: REVENUES
+        via: revenue_id
+        cardinality: N:1
+        
+      - entity: REGISTRIES
+        via: financial_registry_id
+        cardinality: N:1
+
+  # === PROCEDURES ===
+  - source: PROCEDURES
+    targets:
+      - entity: PATIENTS
+        via: patient_id
+        cardinality: N:1
+        
+      - entity: USERS
+        via: user_id
+        cardinality: N:1
+        nullable_rate: 67.57%  # Campo esparso!
+        
+      - entity: PROCEDURE_TYPES
+        via: procedure_type_id
+        cardinality: N:1
+        
+      - entity: TIME_SLOTS
+        via: time_slot_id
+        cardinality: N:1
+        nullable_rate: 97.75%  # Campo MUITO esparso!
+
+  # === PATIENTS ===
+  - source: PATIENTS
+    targets:
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+
+  # === REGISTRIES ===
+  - source: REGISTRIES
+    targets:
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+        
+      - entity: TRANSACTIONS
+        via: transaction_id
+        cardinality: N:1
+        nullable_rate: 0.87%
+
+  # === TIME_SLOTS ===
+  - source: TIME_SLOTS
+    targets:
+      - entity: PATIENTS
+        via: patient_id
+        cardinality: N:1
+      - entity: USERS
+        via: user_id
+        cardinality: N:1
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+      - entity: DEALS
+        via: deal_id
+        cardinality: N:1
+
+  # === PROCEDURE_TYPES ===
+  - source: PROCEDURE_TYPES
+    targets:
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+
+  # === EVOLUTIONS ===
+  - source: EVOLUTIONS
+    targets:
+      - entity: PATIENTS
+        via: patient_id
+        cardinality: N:1
+      - entity: USERS
+        via: user_id
+        cardinality: N:1
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+
+  # === ANNOTATIONS ===
+  - source: ANNOTATIONS
+    targets:
+      - entity: PATIENTS
+        via: patient_id
+        cardinality: N:1
+        note: "Audit Trail (55% procedure match rate). Fonte p/ dentes/faces."
+      - entity: USERS
+        via: user_id
+        cardinality: N:1
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+
+  # === USERS ===
+  - source: USERS
+    targets:
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+
+  # === FINANCIAL_REGISTRIES ===
+  - source: FINANCIAL_REGISTRIES
+    targets:
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+      - entity: USERS
+        via: dentist_id
+        cardinality: N:1
+      - entity: BUDGETS
+        via: budget_id
+        cardinality: N:1
+      - entity: PROCEDURES
+        via: procedure_id
+        cardinality: N:1
+
+  # === FINANCIAL_OPERATIONS ===
+  - source: FINANCIAL_OPERATIONS
+    targets:
+      - entity: FINANCIAL_REGISTRIES
+        via: financial_registry_id
+        cardinality: N:1
+      - entity: PATIENTS
+        via: patient_id
+        cardinality: N:1
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+
+  # === TRANSACTIONS ===
+  - source: TRANSACTIONS
+    targets:
+      - entity: FINANCIAL_OPERATIONS
+        via: financial_operation_id
+        cardinality: N:1
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+
+  # === RECEIPTS ===
+  - source: RECEIPTS
+    targets:
+      - entity: FINANCIAL_REGISTRIES
+        via: financial_registry_id
+        cardinality: N:1
+      - entity: FINANCIAL_OPERATIONS
+        via: financial_operation_id
+        cardinality: N:1
+      - entity: PATIENTS
+        via: patient_id
+        cardinality: N:1
+
+  # === PAYMENT_STATEMENTS ===
+  - source: PAYMENT_STATEMENTS
+    targets:
+      - entity: FINANCIAL_OPERATIONS
+        via: financial_operation_id
+        cardinality: N:1
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+      - entity: BUDGETS
+        via: budget_id
+        cardinality: N:1
+      - entity: PROCEDURES
+        via: procedure_id
+        cardinality: N:1
+        nullable_rate: 76.28%
+
+  # === BUDGETED_PROCEDURES ===
+  - source: BUDGETED_PROCEDURES
+    targets:
+      - entity: BUDGETS
+        via: budget_id
+        cardinality: N:1
+      - entity: PROCEDURES
+        via: procedure_id
+        cardinality: N:1
+
+  # === BUDGET_CHECKOUTS ===
+  - source: BUDGET_CHECKOUTS
+    targets:
+      - entity: BUDGETS
+        via: budget_id
+        cardinality: N:1
+      - entity: FINANCIAL_REGISTRIES
+        via: financial_registry_id
+        cardinality: N:1
+      - entity: POINTS_OF_SALE
+        via: point_of_sale_id
+        cardinality: N:1
+
+  # === PROCEDURE_CHECKOUTS ===
+  - source: PROCEDURE_CHECKOUTS
+    targets:
+      - entity: PROCEDURES
+        via: procedure_id
+        cardinality: N:1
+      - entity: FINANCIAL_REGISTRIES
+        via: financial_registry_id
+        cardinality: N:1
+      - entity: POINTS_OF_SALE
+        via: point_of_sale_id
+        cardinality: N:1
+
+  # === COMMISSIONS ===
+  - source: COMMISSIONS
+    targets:
+      - entity: BUDGETS
+        via: budget_id
+        cardinality: N:1
+      - entity: USERS
+        via: user_id
+        cardinality: N:1
+      - entity: PROCEDURES
+        via: procedure_id
+        cardinality: N:1
+
+  # === PROCEDURE_COMMISSIONS ===
+  - source: PROCEDURE_COMMISSIONS
+    targets:
+      - entity: USERS
+        via: user_id
+        cardinality: N:1
+      - entity: PROCEDURE_TYPES
+        via: procedure_type_id
+        cardinality: N:1
+
+  # === CARD_BRAND_FEES ===
+  - source: CARD_BRAND_FEES
+    targets:
+      - entity: POINTS_OF_SALE
+        via: point_of_sale_id
+        cardinality: N:1
+
+  # === POINTS_OF_SALE ===
+  - source: POINTS_OF_SALE
+    targets:
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+
+  # === TAG_RECEIVABLES_AGENDAS ===
+  - source: TAG_RECEIVABLES_AGENDAS
+    targets:
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+
+  # === DOCUMENTS ===
+  - source: DOCUMENTS
+    targets:
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+      - entity: PATIENTS
+        via: patient_id
+        cardinality: N:1
+      - entity: USERS
+        via: user_id
+        cardinality: N:1
+
+  # === DOCUMENT_TEMPLATES ===
+  - source: DOCUMENT_TEMPLATES
+    targets:
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+
+  # === SIGNED_DOCUMENTS ===
+  - source: SIGNED_DOCUMENTS
+    targets:
+      - entity: DOCUMENTS
+        via: document_id
+        cardinality: N:1
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+
+  # === DOCUMENT_SIGNERS ===
+  - source: DOCUMENT_SIGNERS
+    targets:
+      - entity: SIGNED_DOCUMENTS
+        via: signed_document_id
+        cardinality: N:1
+      - entity: CLINICS
+        via: clinic_id
+        via: clinic_id
+        cardinality: N:1
+
+  # === MIGRATION_SOLICITATIONS ===
+  - source: MIGRATION_SOLICITATIONS
+    targets:
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+
+  # === MIGRATION_SOLICITATION_FILES ===
+  - source: MIGRATION_SOLICITATION_FILES
+    targets:
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+      - entity: MIGRATION_SOLICITATIONS
+        via: clinic_id
+        cardinality: N:1
+        notes: "Join lógico, não há FK direta"
+
+  # === CLINIC_ACCREDITATIONS ===
+  - source: CLINIC_ACCREDITATIONS
+    targets:
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+
+  # === SOURCE_FINANCE_ACCREDITATIONS ===
+  - source: SOURCE_FINANCE_ACCREDITATIONS
+    targets:
+      - entity: CLINICS
+        via: clinic_id
+        via: clinic_id
+        cardinality: N:1
+
+  # === AVAILABILITIES ===
+  - source: AVAILABILITIES
+    targets:
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+      - entity: USERS
+        via: user_id
+        cardinality: N:1
+
+  # === WORKING_INTERVALS ===
+  - source: WORKING_INTERVALS
+    targets:
+      - entity: AVAILABILITIES
+        via: availability_id
+        cardinality: N:1
+      - entity: USERS
+        via: user_id
+        cardinality: N:1
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+
+  # === MARKERS ===
+  - source: MARKERS
+    targets:
+      - entity: CLINICS
+        via: clinic_id
+        cardinality: N:1
+
+  # === TIME_SLOT_MARKERS ===
+  - source: TIME_SLOT_MARKERS
+    targets:
+      - entity: TIME_SLOTS
+        via: time_slot_id
+        cardinality: N:1
+      - entity: MARKERS
+        via: marker_id
+        cardinality: N:1
+
+# Relacionamentos inversos (quem depende de quem)
+# Útil para responder: "Se eu mudar PATIENTS, o que quebra?"
+
+reverse_dependencies:
+
+  - entity: PATIENTS
+    depended_by:
+      - BUDGETS
+      - PROCEDURES
+      - TIME_SLOTS
+      - EVOLUTIONS
+      - ANNOTATIONS
+      - DOCUMENTS
+      - DOCUMENT_SIGNERS
+
+  - entity: CLINICS
+    depended_by:
+      - PATIENTS
+      - REGISTRIES
+      - BUDGETS
+      - PROCEDURES
+      - TIME_SLOTS
+      - EVOLUTIONS
+      - PROCEDURE_TYPES
+      - ANNOTATIONS
+
+  - entity: USERS
+    depended_by:
+      - BUDGETS
+      - PROCEDURES
+      - TIME_SLOTS
+      - EVOLUTIONS
+      - ANNOTATIONS
+      - COMMISSIONS
+      - PROCEDURE_COMMISSIONS
+      - DOCUMENTS
+      - DOCUMENT_SIGNERS
+
+  - entity: CLINICS
+    depended_by:
+      - PATIENTS
+      - REGISTRIES
+      - BUDGETS
+      - PROCEDURES
+      - TIME_SLOTS
+      - EVOLUTIONS
+      - PROCEDURE_TYPES
+      - ANNOTATIONS
+      - DOCUMENTS
+      - DOCUMENT_TEMPLATES
+      - SIGNED_DOCUMENTS
+      - DOCUMENT_SIGNERS
+      - MIGRATION_SOLICITATIONS
+      - MIGRATION_SOLICITATION_FILES
+      - CLINIC_ACCREDITATIONS
+      - MIGRATION_SOLICITATION_FILES
+      - CLINIC_ACCREDITATIONS
+      - SOURCE_FINANCE_ACCREDITATIONS
+      - AVAILABILITIES
+      - WORKING_INTERVALS
+      - MARKERS
+
+  - entity: POINTS_OF_SALE
+
+  - entity: POINTS_OF_SALE
+    depended_by:
+      - CARD_BRAND_FEES
+      - PROCEDURE_CHECKOUTS
+      - BUDGET_CHECKOUTS
+
+  - entity: TIME_SLOTS
+    depended_by:
+      - PROCEDURES    # via time_slot_id (esparso)
+      - TIME_SLOT_MARKERS
+
+  - entity: MARKERS
+    depended_by:
+      - TIME_SLOT_MARKERS
+
+  - entity: AVAILABILITIES
+    depended_by:
+      - WORKING_INTERVALS
+
+  - entity: PROCEDURE_TYPES
+    depended_by:
+      - PROCEDURES    # via procedure_type_id
+
+  - entity: FINANCIAL_REGISTRIES
+    depended_by:
+      - FINANCIAL_OPERATIONS
+      - RECEIPTS
+      - BUDGETS
+
+  - entity: FINANCIAL_OPERATIONS
+    depended_by:
+      - TRANSACTIONS
+      - RECEIPTS
+      - PAYMENT_STATEMENTS
+
+  - entity: DOCUMENTS
+    depended_by:
+      - SIGNED_DOCUMENTS
+
+  - entity: SIGNED_DOCUMENTS
+    depended_by:
+      - DOCUMENT_SIGNERS
+
+# Entidades derivadas e suas dependências
+
+derived_graph:
+
+  - source: BUDGETS_METADATA_PROCEDURES_V1
+    depends_on:
+      - entity: BUDGETS
+        relation: "extração de metadata.procedures"
+        
+  - source: BUDGETS_METADATA_CHECKOUTS_V1
+    depends_on:
+      - entity: BUDGETS
+        relation: "extração de metadata.checkouts"
+
+  - source: CLINIC_DIM_V1
+    depends_on:
+      - entity: CLINIC_MOST_RELEVANT_INFO
+        relation: "view simplificada de MRI"
+
+  - source: COMMISSIONS_METADATA_PROCEDURE_COMMISSIONS_V1
+    depends_on:
+      - entity: COMMISSIONS
+        relation: "extração de metadata.procedure_commissions"
+
+      - entity: TAG_RECEIVABLES_AGENDAS
+        relation: "enriquecimento de devedores"
+
+  - source: CLINIC_ACCREDITATIONS
+    depends_on:
+      - entity: SOURCE_FINANCE_ACCREDITATIONS
+        relation: "versão analítica de dados raw"
+
+  # === POS DOMAIN ===
+  - source: POS_ORDERS
+    targets:
+      - entity: CLINICS
+        via: retail_id
+        cardinality: N:1
+        note: "retail_id maps to clinic_id"
+      
+      - entity: SOURCE_FINANCE_ACCREDITATIONS
+        via: finance_accreditation_id
+        cardinality: N:1
+
+  - source: CAPIM_POS
+    depends_on:
+      - entity: POS_ORDERS
+        relation: "aggregated from per-order to per-clinic"
+      
+      - entity: PAYFAC_TRANSACTIONS
+        relation: "enriched with PayFac tx metrics"
+      
+      - entity: DLT_TAG_RECEIVABLES_ENRICHED_V1
+        relation: "enriched with TAG settlements (Capim vs non-Capim)"
+      
+      - entity: CLINICS
+        relation: "enriched with clinic metadata and scoring"
+
+# Perguntas que este grafo responde:
+# 1. "Quais entidades dependem de PATIENTS?" → reverse_dependencies.PATIENTS.depended_by
+# 2. "Se eu mudar BUDGETS.metadata, quais views são afetadas?" → derived_graph
+# 3. "PROCEDURES tem FK para TIME_SLOTS?" → relationships[source=PROCEDURES].targets[entity=TIME_SLOTS]
